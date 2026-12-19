@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Web Dashers — Hugging Face Levels + Local Song Import</title>
+<meta name="description" content="Web Dashers with online level search, community levels, level creator, main levels, and adaptive low-end performance settings.">
+<meta name="theme-color" content="#C1FB3D">
+<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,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">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+html, body { width:100%; height:100%; }
+#boot-status {
+  position:fixed; z-index:999999; inset:0; display:flex; align-items:center;
+  justify-content:center; padding:24px; color:#fff; background:#000;
+  font:16px/1.5 Arial,sans-serif; text-align:center;
+}
+</style>
+<meta name="color-scheme" content="dark">
+</head>
+<body>
+<div id="boot-status">Preparing Web Dashers…</div>
+
+<style id="wd-gddl-style">
+#wd-gddl-toggle{position:fixed;right:14px;top:14px;z-index:1000001;border:1px solid #52636e;border-radius:999px;padding:10px 14px;background:#101922;color:#eaffd0;font:600 13px Arial,sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer}
+#wd-gddl-toggle:hover{background:#1d2b37}#wd-gddl-panel[hidden]{display:none!important}
+#wd-gddl-panel{position:fixed;inset:0;z-index:1000002;display:flex;align-items:center;justify-content:center;padding:16px;background:#000b;font:14px/1.5 Arial,sans-serif;color:#eef4f8}
+#wd-gddl-card{width:min(580px,100%);max-height:86vh;overflow:auto;background:#111b24;border:1px solid #384a58;border-radius:18px;padding:22px;box-shadow:0 20px 70px #000c}
+#wd-gddl-card h2{margin:0 0 10px;font-size:22px;color:#c1fb3d}#wd-gddl-card p{margin:10px 0;color:#c5d0d8}
+#wd-gddl-card button{margin:8px 6px 0 0;padding:10px 13px;border-radius:9px;border:1px solid #536675;background:#1a2a36;color:#eff7fa;font-weight:700;cursor:pointer}
+#wd-gddl-card button.primary{background:#c1fb3d;border-color:#c1fb3d;color:#10170a}
+#wd-gddl-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#0a141b;color:#c5d0d8;overflow-wrap:anywhere}
+#wd-gddl-status.good{color:#c1fb3d}#wd-gddl-status.bad{color:#ffb0a8}#wd-gddl-card a{color:#c1fb3d}
+@media(max-width:520px){#wd-gddl-toggle{right:8px;top:8px;padding:9px 11px}#wd-gddl-card{padding:16px}}
+</style>
+<button id="wd-gddl-toggle" type="button">🌐 Online Level API</button>
+<div id="wd-gddl-panel" hidden role="dialog" aria-modal="true" aria-labelledby="wd-gddl-title">
+  <section id="wd-gddl-card">
+    <h2 id="wd-gddl-title">Web Dashers — GD Ladder + Hugging Face</h2>
+    <p><b>Level data and difficulty:</b> Hugging Face supplies the archived level strings and the original rating fields. Web Dashers uses stars + demon_difficulty for Demon faces, and difficulty_numerator + difficulty_denominator + auto for non-Demon faces.</p>
+    <p><b>Demon classification:</b> Hugging Face is the primary source. A row is treated as a rated Demon only when it has 10 stars and a valid Geometry Dash demon_difficulty code (3=Easy, 4=Medium, 0=Hard, 5=Insane, 6=Extreme). GD Ladder is queried only as a fallback when a 10-star row is missing a valid demon code; it never overrides a valid Hugging Face rating. This avoids treating stale demon_difficulty values on ordinary levels as Demons.</p>
+    <p><b>Important limitation:</b> GD Ladder covers rated demons, not every unrated or newly uploaded Demon. Its tier scale maps tiers 1–5 to Easy, 6–10 to Medium, 11–15 to Hard, 16–20 to Insane, and 21–39 to Extreme Demon. Level strings continue to come from Hugging Face; GD Ladder is not a level-download service.</p>
+    <button id="wd-gddl-test" class="primary" type="button">Test GD Ladder + Hugging Face</button>
+    <a href="https://gdladder.com/api/docs" target="_blank" rel="noopener">GD Ladder API documentation</a> &nbsp;
+    <a href="https://huggingface.co/datasets/yusp48/geometry-dash-levels" target="_blank" rel="noopener">Open the level archive</a>
+    <div id="wd-gddl-status" role="status">Hugging Face supplies level records and primary difficulty faces. GD Ladder is only a fallback for incomplete 10-star Demon metadata.</div>
+    <button id="wd-gddl-close" type="button">Close</button>
+  </section>
+</div>
+<script id="wd-gddl-panel-script">
+(() => {
+  const panel=document.getElementById('wd-gddl-panel'), status=document.getElementById('wd-gddl-status');
+  const setStatus=(message,kind='')=>{status.textContent=message;status.className=kind;};
+  document.getElementById('wd-gddl-toggle').addEventListener('click',()=>{panel.hidden=false;});
+  document.getElementById('wd-gddl-close').addEventListener('click',()=>{panel.hidden=true;});
+  panel.addEventListener('click',e=>{if(e.target===panel)panel.hidden=true;});
+  document.getElementById('wd-gddl-test').addEventListener('click',async()=>{
+    setStatus('Checking GD Ladder API and Hugging Face archive…');
+    const checks=await Promise.allSettled([
+      fetch('https://gdladder.com/api/version',{mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(async r=>{
+        if(!r.ok)throw new Error(`GD Ladder HTTP ${r.status}`); const j=await r.json();
+        if(!j||typeof j!=='object')throw new Error('Unexpected GD Ladder response'); return `API reachable${window.__wdGddlFetchRoute==='allorigins'?' through CORS fallback':' directly'}`;
+      }),
+      fetch('https://datasets-server.huggingface.co/splits?dataset=yusp48%2Fgeometry-dash-levels',{mode:'cors',credentials:'omit'}).then(async r=>{
+        if(!r.ok)throw new Error(`Hugging Face HTTP ${r.status}`); const j=await r.json();
+        if(!Array.isArray(j.splits))throw new Error('Unexpected Hugging Face response'); return 'archive reachable';
+      })
+    ]);
+    const labels=['GD Ladder','Hugging Face'];
+    const messages=checks.map((v,i)=>v.status==='fulfilled'?`${labels[i]} connected (${v.value})`:`${labels[i]} failed (${v.reason.message})`);
+    setStatus(messages.join('. '),checks.every(v=>v.status==='fulfilled')?'good':'bad');
+  });
+})();
+</script>
+<script id="wd-gddl-cors-bridge">
+/*
+ * GD Ladder browser compatibility bridge.
+ * Keep Hugging Face requests completely untouched. For public, read-only GD
+ * Ladder GET requests only, retry through AllOrigins if the browser blocks the
+ * direct cross-origin request (typically a CORS failure from file:// pages).
+ */
+(() => {
+  if (window.__wdGddlCorsBridgeInstalled) return;
+  window.__wdGddlCorsBridgeInstalled = true;
+  const nativeFetch = window.fetch.bind(window);
+  window.__wdGddlFetchRoute = 'direct';
+  window.fetch = async function(input, init) {
+    let target;
+    let method = 'GET';
+    try {
+      target = new URL(typeof input === 'string' || input instanceof URL ? String(input) : input.url, location.href);
+      method = String((init && init.method) || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+    } catch (_) {
+      return nativeFetch(input, init);
+    }
+    const isGDDL = target.protocol === 'https:' && target.hostname === 'gdladder.com' && target.pathname.startsWith('/api/');
+    if (!isGDDL || method !== 'GET') return nativeFetch(input, init);
+    try {
+      const response = await nativeFetch(input, init);
+      window.__wdGddlFetchRoute = 'direct';
+      return response;
+    } catch (directError) {
+      if (init && init.signal && init.signal.aborted) throw directError;
+      const relayURL = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target.href);
+      try {
+        const relayResponse = await nativeFetch(relayURL, {
+          method: 'GET', mode: 'cors', credentials: 'omit',
+          signal: init && init.signal,
+          headers: { Accept: 'application/json' }
+        });
+        window.__wdGddlFetchRoute = 'allorigins';
+        return relayResponse;
+      } catch (relayError) {
+        window.__wdGddlFetchRoute = 'failed';
+        const directMessage = directError && directError.message ? directError.message : 'direct request blocked';
+        const relayMessage = relayError && relayError.message ? relayError.message : 'CORS relay unavailable';
+        throw new TypeError(`GD Ladder direct request failed (${directMessage}); CORS relay failed (${relayMessage}). Hugging Face requests were not changed.`);
+      }
+    }
+  };
+})();
+</script>
+
+
+<script>
+(() => {
+  const statusBox = document.getElementById('boot-status');
+  const showStatus = (message) => { statusBox.textContent = message; statusBox.style.display = 'flex'; };
+  const fail = (error) => {
+    console.error('[Web Dashers standalone]', error);
+    showStatus('Web Dashers could not finish starting. ' + (error && error.message ? error.message : String(error)));
+  };
+
+function installSongImportUI() {
+  if (window.WebDashersSongImport) return;
+  const DB_NAME = 'WebDashersImportedSongs';
+  let dbPromise = null;
+  const openDB = () => {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', { keyPath: 'key' });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => { dbPromise = null; reject(request.error || new Error('Could not open local song storage.')); };
+    });
+    return dbPromise;
+  };
+  const currentKey = () => {
+    const value = window.currentlevel && window.currentlevel[0];
+    return value == null ? '' : String(value).trim();
+  };
+  const currentOnlineLevelSessionId = () => {
+    const levelId = String(window.currentlevel && window.currentlevel[2] || '');
+    return /^online_/.test(levelId) &&
+      (!window._onlineLevelId || levelId === String(window._onlineLevelId)) ? levelId : '';
+  };
+  const transact = async (mode, action) => {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('songs', mode);
+      const store = tx.objectStore('songs');
+      let request;
+      let result;
+      try { request = action(store); } catch (error) { reject(error); return; }
+      if (request) {
+        request.onsuccess = () => { result = request.result; };
+        request.onerror = () => reject(request.error || new Error('Local song storage request failed.'));
+      }
+      tx.oncomplete = () => resolve(request ? result : true);
+      tx.onerror = () => reject(tx.error || new Error('Local song storage transaction failed.'));
+      tx.onabort = () => reject(tx.error || new Error('Local song storage transaction was aborted.'));
+    });
+  };
+
+  const style = document.createElement('style');
+  style.id = 'wd-song-import-style';
+  style.textContent = `
+    #wd-song-import-toggle{position:fixed;left:14px;top:14px;z-index:1000004;border:1px solid #52636e;border-radius:999px;padding:10px 14px;background:#101922;color:#eaffd0;font:700 13px Arial,sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer}
+    #wd-song-import-toggle:hover{background:#1d2b37}
+    #wd-song-import-panel[hidden]{display:none!important}
+    #wd-song-import-panel{position:fixed;inset:0;z-index:1000005;display:flex;align-items:center;justify-content:center;padding:16px;background:#000c;color:#eef4f8;font:14px/1.5 Arial,sans-serif}
+    #wd-song-import-card{box-sizing:border-box;width:min(620px,100%);max-height:88vh;overflow:auto;background:#111b24;border:1px solid #384a58;border-radius:18px;padding:22px;box-shadow:0 20px 70px #000c}
+    #wd-song-import-card h2{margin:0 0 8px;color:#c1fb3d;font-size:22px}
+    #wd-song-import-card p{margin:8px 0;color:#c5d0d8}
+    #wd-song-import-card label{display:block;margin:14px 0 5px;font-weight:700;color:#eff7fa}
+    #wd-song-import-card input[type=text],#wd-song-import-card input[type=file]{box-sizing:border-box;width:100%;padding:11px;border:1px solid #526575;border-radius:9px;background:#0a141b;color:#eef4f8;font:14px Arial,sans-serif}
+    #wd-song-import-card button{margin:10px 7px 0 0;padding:10px 13px;border-radius:9px;border:1px solid #536675;background:#1a2a36;color:#eff7fa;font-weight:700;cursor:pointer}
+    #wd-song-import-card button.primary{background:#c1fb3d;border-color:#c1fb3d;color:#10170a}
+    #wd-song-import-no-music[hidden]{display:none!important}
+    #wd-song-import-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#0a141b;color:#c5d0d8;overflow-wrap:anywhere;white-space:pre-wrap}
+    #wd-song-import-status.good{color:#c1fb3d}#wd-song-import-status.bad{color:#ffb0a8}
+    #wd-song-import-list{margin-top:10px;display:grid;gap:8px}
+    .wd-song-import-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #344653;border-radius:9px;background:#0c1720}
+    .wd-song-import-row span{min-width:0;overflow-wrap:anywhere;color:#e4edf2}
+    .wd-song-import-row small{display:block;color:#94a7b4}
+    .wd-song-import-row button{flex:none;margin:0;padding:7px 9px}
+    @media(max-width:520px){#wd-song-import-toggle{left:8px;top:8px;padding:9px 11px}#wd-song-import-card{padding:16px}.wd-song-import-row{align-items:flex-start;flex-wrap:wrap}}
+  `;
+  document.head.appendChild(style);
+
+  const toggle = document.createElement('button');
+  toggle.id = 'wd-song-import-toggle';
+  toggle.type = 'button';
+  toggle.textContent = '🎵 Song Library';
+  document.body.appendChild(toggle);
+
+  const panel = document.createElement('div');
+  panel.id = 'wd-song-import-panel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  panel.setAttribute('aria-labelledby', 'wd-song-import-title');
+  panel.innerHTML = `
+    <section id="wd-song-import-card">
+      <h2 id="wd-song-import-title">Web Dashers — Local Song Library</h2>
+      <p>Import a song file from your device. Web Dashers will use it for every level with the same song key. No Newgrounds audio download or external song service is used.</p>
+      <p><b>Private to this browser:</b> imported files are stored locally on this device and are not uploaded or shared with other players.</p>
+      <label for="wd-song-import-key">Song key</label>
+      <input id="wd-song-import-key" type="text" spellcheck="false" placeholder="Play a level first, or enter its song key (example: ng_song_12345)">
+      <button id="wd-song-import-use-current" type="button">Use current level's song</button>
+      <label for="wd-song-import-file">Audio file</label>
+      <input id="wd-song-import-file" type="file" accept=".mp3,.ogg,.wav,.m4a,.aac,audio/*">
+      <button id="wd-song-import-save" class="primary" type="button">Import song for this key</button>
+      <button id="wd-song-import-no-music" type="button" hidden>Play this level without music</button>
+      <div id="wd-song-import-status" role="status">Play a level to auto-fill its song key. Supported formats depend on your browser's audio decoder.</div>
+      <h3 style="margin:18px 0 4px;color:#c1fb3d;font-size:16px">Imported songs on this device</h3>
+      <div id="wd-song-import-list"></div>
+      <button id="wd-song-import-close" type="button">Close</button>
+    </section>`;
+  document.body.appendChild(panel);
+
+  const $ = id => document.getElementById(id);
+  const keyInput = $('wd-song-import-key');
+  const fileInput = $('wd-song-import-file');
+  const status = $('wd-song-import-status');
+  const list = $('wd-song-import-list');
+  const setStatus = (message, kind = '') => { status.textContent = message; status.className = kind; };
+  const open = (key = currentKey(), title = '', message = '') => {
+    panel.hidden = false;
+    $('wd-song-import-no-music').hidden = !currentOnlineLevelSessionId();
+    keyInput.value = key || currentKey();
+    setStatus(message || (keyInput.value ? `Import a file for: ${keyInput.value}` : 'No level song is selected yet. Play a level first or enter a song key.'), message ? 'bad' : '');
+    renderList();
+    if (title) document.getElementById('wd-song-import-title').textContent = 'Import song — ' + title;
+    else document.getElementById('wd-song-import-title').textContent = 'Web Dashers — Local Song Library';
+  };
+  const load = async key => transact('readonly', store => store.get(String(key || '').trim()));
+  const save = async (key, file) => {
+    const record = { key, blob: file, fileName: file.name, mimeType: file.type || 'application/octet-stream', size: file.size, importedAt: Date.now() };
+    await transact('readwrite', store => store.put(record));
+    return record;
+  };
+  const remove = async key => transact('readwrite', store => store.delete(key));
+  const all = async () => (await transact('readonly', store => store.getAll())) || [];
+
+  async function renderList() {
+    list.replaceChildren();
+    try {
+      const records = await all();
+      if (!records.length) {
+        const empty = document.createElement('p');
+        empty.textContent = 'No songs imported yet.';
+        empty.style.color = '#94a7b4';
+        list.appendChild(empty);
+        return;
+      }
+      records.sort((a, b) => String(a.key).localeCompare(String(b.key)));
+      for (const record of records) {
+        const row = document.createElement('div');
+        row.className = 'wd-song-import-row';
+        const info = document.createElement('span');
+        info.textContent = record.fileName || 'Imported audio';
+        const detail = document.createElement('small');
+        detail.textContent = `${record.key} • ${(record.size / 1048576).toFixed(1)} MB`;
+        info.appendChild(detail);
+        const actions = document.createElement('div');
+        const use = document.createElement('button');
+        use.type = 'button'; use.textContent = 'Use key';
+        use.addEventListener('click', () => { keyInput.value = record.key; setStatus(`Selected ${record.key}. This file will play for matching levels.`, 'good'); });
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = 'Remove';
+        del.addEventListener('click', async () => {
+          try { await remove(record.key); setStatus(`Removed ${record.key}.`, 'good'); await renderList(); }
+          catch (error) { setStatus('Could not remove song: ' + error.message, 'bad'); }
+        });
+        actions.append(use, del);
+        row.append(info, actions);
+        list.appendChild(row);
+      }
+    } catch (error) {
+      setStatus('Could not read the local song library: ' + error.message, 'bad');
+    }
+  }
+
+  $('wd-song-import-use-current').addEventListener('click', () => {
+    const key = currentKey();
+    if (!key) { setStatus('No current level song key is available. Start a level first.', 'bad'); return; }
+    keyInput.value = key;
+    setStatus(`Current level song key: ${key}`, 'good');
+  });
+  $('wd-song-import-save').addEventListener('click', async () => {
+    const key = keyInput.value.trim();
+    const file = fileInput.files && fileInput.files[0];
+    if (!key) { setStatus('Enter a song key or use the current level button.', 'bad'); return; }
+    if (!file) { setStatus('Choose an MP3, OGG, WAV, M4A, or AAC file first.', 'bad'); return; }
+    if (!/\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name) && !/^audio\//i.test(file.type)) {
+      setStatus('That file does not appear to be a supported audio format.', 'bad'); return;
+    }
+    if (!file.size) { setStatus('The selected file is empty.', 'bad'); return; }
+    const button = $('wd-song-import-save');
+    button.disabled = true;
+    setStatus('Saving the audio file in this browser…');
+    try {
+      await save(key, file);
+      fileInput.value = '';
+      setStatus(`Imported “${file.name}” for ${key}. Matching levels can now play it.`, 'good');
+      await renderList();
+      window.dispatchEvent(new CustomEvent('wd-song-imported', { detail: { key } }));
+    } catch (error) {
+      setStatus('Could not store this file. Browser storage may be full or unavailable: ' + (error.message || error), 'bad');
+    } finally { button.disabled = false; }
+  });
+  $('wd-song-import-no-music').addEventListener('click', () => {
+    const levelId = currentOnlineLevelSessionId();
+    if (!levelId) {
+      setStatus('Start an online level before choosing this option.', 'bad');
+      return;
+    }
+    window.__wdSongMusicSessionLevelId = levelId;
+    window.__wdNoMusicForLevelId = levelId;
+    const managers = window.__wdSongAudioManagers ? Array.from(window.__wdSongAudioManagers) : [];
+    for (const manager of managers) {
+      if (!manager) continue;
+      manager._wdImportPendingKey = null;
+      manager._wdImportLoadingKey = null;
+      manager._wdImportPromptedKey = currentKey() || null;
+      manager._wdImportedPlayingKey = null;
+      manager._wdImportRequestedAt = 0;
+      manager._musicPlaying = false;
+      if (manager._music) { try { manager._music.stop(); manager._music.destroy(); } catch (_) {} }
+      manager._music = null;
+      try { if (manager._onlineSource) manager._onlineSource.stop(); } catch (_) {}
+      try { if (manager._onlineSource) manager._onlineSource.disconnect(); } catch (_) {}
+      manager._onlineSource = null;
+      manager._onlineGain = null;
+    }
+    window._onlineSongBuffer = null;
+    window._onlineSongKey = null;
+    window._onlineSongTitle = null;
+    window._onlineSongArtist = null;
+    panel.hidden = true;
+  });
+  $('wd-song-import-close').addEventListener('click', () => { panel.hidden = true; });
+  toggle.addEventListener('click', () => open());
+  panel.addEventListener('click', event => { if (event.target === panel) panel.hidden = true; });
+
+  window.WebDashersSongImport = {
+    open,
+    load,
+    list: all,
+    remove,
+    currentKey,
+    isOpen: () => !panel.hidden
+  };
+}
+
+function installSongNetworkBlocker() {
+  if (window.__wdSongNetworkBlocked) return;
+  window.__wdSongNetworkBlocked = true;
+  const previousFetch = window.fetch.bind(window);
+  const isSongAudioURL = value => {
+    let parsed;
+    try { parsed = new URL(String(value || ''), location.href); } catch (_) { return false; }
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'audio.ngfiles.com' || host.endsWith('.ngfiles.com')) return true;
+    if ((host === 'geometrydashfiles.b-cdn.net' || host === 'geometrydashcontent.b-cdn.net') && /\/music\//i.test(parsed.pathname)) return true;
+    if (host === 'api.allorigins.win') return isSongAudioURL(parsed.searchParams.get('url') || '');
+    return false;
+  };
+  window.fetch = async function(input, init) {
+    let url = '';
+    try { url = typeof input === 'string' ? input : (input && input.url) || String(input); } catch (_) {}
+    let parsed = null;
+    try { parsed = new URL(url, location.href); } catch (_) {}
+    const path = parsed ? parsed.pathname : url;
+    if (/getGJSongInfo\.php/i.test(path)) {
+      return new Response('-1', { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
+    if (isSongAudioURL(url)) throw new TypeError('Online song downloads are disabled. Import a song file in Web Dashers instead.');
+    return previousFetch(input, init);
+  };
+  const previousFetchGdAudio = window.fetchGdAudio;
+  window.fetchSongById = async function() { throw new Error('Automatic song downloads are disabled. Import a local audio file instead.'); };
+  window.fetchGdAudio = async function(songUrl, options = {}) {
+    if (isSongAudioURL(songUrl)) throw new Error('Online song downloads are disabled. Import a local audio file instead.');
+    if (typeof previousFetchGdAudio === 'function') return previousFetchGdAudio(songUrl, options);
+    return previousFetch(songUrl, options);
+  };
+}
+
+const WD_AUDIO_IMPORT_PATCH = String.raw`
+(() => {
+  const proto = AudioManager.prototype;
+  window.__wdSongAudioManagers = window.__wdSongAudioManagers || new Set();
+
+  // Keep the original Phaser methods for every non-online level.
+  const originalStartMusic = proto.startMusic;
+  const originalFadeInMusic = proto.fadeInMusic;
+  const originalStopMusic = proto.stopMusic;
+  const originalLoadMissingOfficialSong = proto._loadMissingOfficialSong;
+
+  const isOnlineLevel = () => {
+    const levelId = String(window.currentlevel && window.currentlevel[2] || '');
+    return /^online_/.test(levelId) &&
+      (!window._onlineLevelId || levelId === String(window._onlineLevelId));
+  };
+
+  const currentOnlineLevelSessionId = () => {
+    const levelId = String(window.currentlevel && window.currentlevel[2] || '');
+    return /^online_/.test(levelId) &&
+      (!window._onlineLevelId || levelId === String(window._onlineLevelId)) ? levelId : '';
+  };
+
+  // Remember the no-music choice across deaths/restarts, but clear it as soon
+  // as another level (including a main level) becomes the active level.
+  const shouldSkipMusicForCurrentOnlineLevel = () => {
+    const levelId = currentOnlineLevelSessionId();
+    const previousLevelId = String(window.__wdSongMusicSessionLevelId || '');
+    if (previousLevelId !== levelId) {
+      window.__wdNoMusicForLevelId = null;
+      window.__wdSongMusicSessionLevelId = levelId || null;
+    }
+    return !!levelId && window.__wdNoMusicForLevelId === levelId;
+  };
+
+  // Some online levels select one of the game's built-in main-level tracks
+  // instead of a Newgrounds custom song. Those should use the original Phaser
+  // audio cache/loader and must not require a local import.
+  const usesBuiltInOfficialSong = () => {
+    if (!isOnlineLevel()) return false;
+    const songKey = String(window.currentlevel && window.currentlevel[0] || '').trim();
+    if (!songKey || /^ng_song_\d+$/.test(songKey)) return false;
+    return Array.isArray(window.allLevels) &&
+      window.allLevels.some(level => level && String(level[0]) === songKey);
+  };
+
+  const clearPendingImportState = function() {
+    this._wdImportPendingKey = null;
+    this._wdImportLoadingKey = null;
+    this._wdImportPromptedKey = null;
+    this._wdImportedPlayingKey = null;
+    this._wdImportRequestedAt = 0;
+    this._wdImportedLastOffset = null;
+  };
+
+  proto._shouldUsePracticeSong = function() { return false; };
+
+  // Online levels are handled by local imports. Official levels retain the
+  // original Phaser loader and its original missing-song recovery.
+  proto._loadMissingOnlineSong = function(songKey, offset = 0, fadeDuration = null) {
+    if (!isOnlineLevel() || usesBuiltInOfficialSong()) {
+      return originalLoadMissingOfficialSong.call(this, songKey, offset, fadeDuration);
+    }
+    this.startMusic(offset, fadeDuration);
+    return true;
+  };
+
+  proto._wdPlayImportedSong = async function(songKey, offset, fadeDuration) {
+    const requestStartedAt = Number(this._wdImportRequestedAt) || performance.now();
+    const record = await window.WebDashersSongImport.load(songKey);
+    if (!isOnlineLevel() || this._wdImportPendingKey !== songKey ||
+        String(window.currentlevel && window.currentlevel[0] || '') !== songKey) return;
+    if (!record || !record.blob) {
+      this._wdImportLoadingKey = null;
+      this._wdImportPromptedKey = songKey;
+      window.WebDashersSongImport.open(songKey, (window.currentlevel && window.currentlevel[1]) || 'Level song', 'This online level has no imported song yet. Choose an audio file below to hear it.');
+      return;
+    }
+    const soundManager = this._scene && this._scene.game && this._scene.game.sound;
+    const context = soundManager && soundManager.context;
+    if (!context) throw new Error('The game audio context is not available yet.');
+    if (context.state === 'suspended') await context.resume();
+    const bytes = await record.blob.arrayBuffer();
+    const decoded = await context.decodeAudioData(bytes.slice(0));
+    if (!isOnlineLevel() || this._wdImportPendingKey !== songKey ||
+        String(window.currentlevel && window.currentlevel[0] || '') !== songKey) return;
+    this._wdImportLoadingKey = null;
+    this._wdImportPromptedKey = null;
+    this._wdImportedPlayingKey = songKey;
+    this._wdImportedLastOffset = Number(offset) || 0;
+    window._onlineSongBuffer = decoded;
+    window._onlineSongKey = songKey;
+    window._onlineSongTitle = record.fileName || songKey;
+    window._onlineSongArtist = 'Imported locally';
+    // Account for time spent retrieving and decoding the imported track.
+    // The level simulation starts before this async work finishes, so advance
+    // the song position by the same elapsed time and playback-speed multiplier.
+    const elapsedSinceRequest = Math.max(0, (performance.now() - requestStartedAt) / 1000);
+    const playbackRate = window.speedHack ? Math.sqrt(window.speedHack) : 1;
+    const synchronizedOffset = this._getLevelSongStartOffset() + (Number(offset) || 0) + elapsedSinceRequest * playbackRate;
+    this._playOnlineBuffer(decoded, synchronizedOffset);
+    if (fadeDuration && this._onlineGain && this._onlineGain.gain) {
+      const now = context.currentTime;
+      this._onlineGain.gain.cancelScheduledValues(now);
+      this._onlineGain.gain.setValueAtTime(0, now);
+      this._onlineGain.gain.linearRampToValueAtTime(this._effectiveVolume(), now + Math.max(0, Number(fadeDuration)) / 1000);
+    }
+    this._setupAnalyser();
+    this._musicPlaying = true;
+  };
+
+  proto.startMusic = function(startOffset = 0, fadeDuration = null) {
+    const skipMusicForCurrentLevel = shouldSkipMusicForCurrentOnlineLevel();
+    const officialSongException = usesBuiltInOfficialSong();
+    if (!isOnlineLevel() || officialSongException) {
+      // In particular, an online level using a built-in main-level song must
+      // go through the untouched Phaser cache/loader path. Invalidate any
+      // in-flight import so it cannot start over that official track later.
+      if (this._wdImportPendingKey || this._wdImportedPlayingKey || this._onlineSource) {
+        clearPendingImportState.call(this);
+        try { if (this._onlineSource) this._onlineSource.stop(); } catch (_) {}
+        try { if (this._onlineSource) this._onlineSource.disconnect(); } catch (_) {}
+        this._onlineSource = null;
+        this._onlineGain = null;
+      }
+      if (officialSongException) {
+        window._onlineSongBuffer = null;
+        window._onlineSongKey = null;
+        window._onlineSongTitle = null;
+        window._onlineSongArtist = null;
+      }
+      return originalStartMusic.call(this, startOffset);
+    }
+
+    const songKey = String(window.currentlevel && window.currentlevel[0] || '').trim();
+    window.__wdSongAudioManagers.add(this);
+    if (skipMusicForCurrentLevel) {
+      // No audio and no import prompt for this level; this remains in effect
+      // even when stopMusic/startMusic are called again by death or restart.
+      if (this._music) { try { this._music.stop(); this._music.destroy(); } catch (_) {} }
+      this._music = null;
+      this._musicPlaying = false;
+      this._wdImportPendingKey = null;
+      this._wdImportLoadingKey = null;
+      this._wdImportPromptedKey = songKey || null;
+      this._wdImportedPlayingKey = null;
+      this._wdImportRequestedAt = 0;
+      try { if (this._onlineSource) this._onlineSource.stop(); } catch (_) {}
+      try { if (this._onlineSource) this._onlineSource.disconnect(); } catch (_) {}
+      this._onlineSource = null;
+      this._onlineGain = null;
+      return;
+    }
+    if (!songKey || songKey === 'Placeholder') {
+      this.stopMusic();
+      return;
+    }
+    const offset = Number.isFinite(Number(startOffset)) ? Number(startOffset) : 0;
+    this._wdImportOffset = offset;
+    this._wdImportFadeDuration = fadeDuration;
+    if (this._wdImportedPlayingKey === songKey && this._music && this._music.isPlaying && this._wdImportedLastOffset === offset) return;
+    if (this._wdImportPendingKey === songKey && (this._wdImportLoadingKey === songKey || this._wdImportPromptedKey === songKey)) return;
+    if (this._music) { try { this._music.stop(); this._music.destroy(); } catch (_) {} }
+    this._music = null;
+    this._musicPlaying = false;
+    this._wdImportedPlayingKey = null;
+    this._wdImportRequestedAt = performance.now();
+    this._wdImportPendingKey = songKey;
+    this._wdImportLoadingKey = songKey;
+    this._wdImportPromptedKey = null;
+    this._wdPlayImportedSong(songKey, offset, fadeDuration).catch(error => {
+      if (!isOnlineLevel() || this._wdImportPendingKey !== songKey || shouldSkipMusicForCurrentOnlineLevel()) return;
+      this._wdImportLoadingKey = null;
+      this._wdImportPromptedKey = songKey;
+      console.warn('[Web Dashers local song import]', error);
+      window.WebDashersSongImport.open(songKey, (window.currentlevel && window.currentlevel[1]) || 'Level song', 'Could not play that file: ' + (error && error.message ? error.message : String(error)) + '. Try a supported MP3, OGG, or WAV file.');
+    });
+  };
+
+  proto.fadeInMusic = function(durationMillis = 1000) {
+    if (!isOnlineLevel() || usesBuiltInOfficialSong()) {
+      if (usesBuiltInOfficialSong()) {
+        if (this._wdImportPendingKey || this._wdImportedPlayingKey || this._onlineSource) {
+          clearPendingImportState.call(this);
+          try { if (this._onlineSource) this._onlineSource.stop(); } catch (_) {}
+          try { if (this._onlineSource) this._onlineSource.disconnect(); } catch (_) {}
+          this._onlineSource = null;
+          this._onlineGain = null;
+        }
+        window._onlineSongBuffer = null;
+        window._onlineSongKey = null;
+        window._onlineSongTitle = null;
+        window._onlineSongArtist = null;
+      }
+      return originalFadeInMusic.call(this, durationMillis);
+    }
+    return this.startMusic(0, durationMillis);
+  };
+
+  proto.stopMusic = function() {
+    if (!isOnlineLevel() || usesBuiltInOfficialSong()) {
+      if (usesBuiltInOfficialSong() && (this._wdImportPendingKey || this._wdImportedPlayingKey || this._onlineSource)) {
+        clearPendingImportState.call(this);
+        try { if (this._onlineSource) this._onlineSource.stop(); } catch (_) {}
+        try { if (this._onlineSource) this._onlineSource.disconnect(); } catch (_) {}
+        this._onlineSource = null;
+        this._onlineGain = null;
+      }
+      return originalStopMusic.call(this);
+    }
+    if (this._music) { try { this._music.stop(); this._music.destroy(); } catch (_) {} }
+    this._music = null;
+    this._musicPlaying = false;
+    this._wdImportPendingKey = null;
+    this._wdImportLoadingKey = null;
+    this._wdImportPromptedKey = null;
+    this._wdImportedPlayingKey = null;
+    this._wdImportRequestedAt = 0;
+    try { if (this._onlineSource) this._onlineSource.stop(); } catch (_) {}
+    try { if (this._onlineSource) this._onlineSource.disconnect(); } catch (_) {}
+    this._onlineSource = null;
+  };
+
+  if (!window.__wdSongImportEventBound) {
+    window.__wdSongImportEventBound = true;
+    window.addEventListener('wd-song-imported', event => {
+      const key = String(event && event.detail && event.detail.key || '');
+      for (const manager of Array.from(window.__wdSongAudioManagers)) {
+        if (isOnlineLevel() && manager && manager._wdImportPendingKey === key &&
+            String(window.currentlevel && window.currentlevel[0] || '') === key) {
+          manager._wdImportLoadingKey = null;
+          manager._wdImportPromptedKey = null;
+          manager._wdImportedPlayingKey = null;
+          manager.startMusic(manager._wdImportOffset || 0, manager._wdImportFadeDuration);
+        }
+      }
+    });
+  }
+})();`;
+
+function patchUiSceneSource(source) {
+  const anchor = source.indexOf('const songAuthorText =');
+  const startMarker = '      if (lvl.customSongID && lvl.customSongID !== "0") {';
+  const endMarker = '      if (lvl.customSongID) {\n        const PROXY_BASE';
+  const start = source.indexOf(startMarker, anchor);
+  const end = start >= 0 ? source.indexOf(endMarker, start) : -1;
+  const closeMarker = '    };\n    this._closePlayMenu';
+  const metaEnd = end >= 0 ? source.indexOf(closeMarker, end) : -1;
+  if (start < 0 || end < 0 || metaEnd < 0) {
+    console.warn('[Web Dashers local songs] Could not replace the old song download controls in this asset version. The Song Library button remains available.');
+    return source;
+  }
+  const replacement = [
+    '      const hasBuiltInOfficialSong = !(lvl.customSongID && String(lvl.customSongID) !== "0") && !!(window.allLevels && window.allLevels[Number(lvl.officialSong || 0)]);',
+    '      const importSongKey = (lvl.customSongID && String(lvl.customSongID) !== "0") ? ("ng_song_" + String(lvl.customSongID)) : ((window.allLevels && window.allLevels[Number(lvl.officialSong || 0)]) ? window.allLevels[Number(lvl.officialSong || 0)][0] : (window.currentlevel && window.currentlevel[0]) || "");',
+    '      if (!hasBuiltInOfficialSong && importSongKey && importSongKey !== "Placeholder") {',
+    '        const importBtnX = centerX + songBoxW / 2 - 82;',
+    '        const importBtnY = songBoxY + 40;',
+    '        const importBtn = this.add.nineslice(importBtnX, importBtnY, "GJ_square01", null, 138, 50, 12, 12, 12, 12).setScrollFactor(0).setDepth(504).setOrigin(0.5).setInteractive();',
+    '        const importLabel = this.add.bitmapText(importBtnX, importBtnY, "bigFont", "IMPORT SONG", 25).setScrollFactor(0).setDepth(505).setOrigin(0.5);',
+    '        this._playOverlayObjects.push(importBtn, importLabel);',
+    '        this._makeBouncyButton(importBtn, 1, () => {',
+    '          window.WebDashersSongImport.open(importSongKey, lvl.songName || "Level song");',
+    '        });',
+    '      }',
+    '      songAuthor = hasBuiltInOfficialSong ? (window.allLevels[Number(lvl.officialSong || 0)][3] || "RobTop") : "Imported from device";',
+    '      songAuthorText.setText("By: " + songAuthor);',
+    '      this._fitBitmapText(songAuthorText, songBoxW - 100);'
+  ].join('\n') + '\n';
+  return source.slice(0, start) + replacement + source.slice(metaEnd);
+}
+
+  function patchSearchRankingSource(source) {
+    const startMarker = "  async function searchByText(text, page, form) {";
+    const endMarker = "\n  // Demon browser:";
+    const start = source.indexOf(startMarker);
+    const end = start >= 0 ? source.indexOf(endMarker, start) : -1;
+    if (start < 0 || end < 0) {
+      console.warn('[Web Dashers search] Could not locate the expected search function; leaving the original search code unchanged.');
+      return source;
+    }
+    const replacement = "  async function searchByText(text, page, form) {\n    const cleanText = String(text || \"\").trim();\n    const canonical = value => String(value || \"\")\n      .normalize(\"NFKC\")\n      .toLocaleLowerCase()\n      .replace(/[^\\p{L}\\p{N}]+/gu, \" \")\n      .replace(/\\s+/g, \" \")\n      .trim();\n    const normalizedQuery = canonical(cleanText);\n    const tokens = normalizedQuery.split(\" \").filter(Boolean);\n    if (!tokens.length) return responseText(\"-1\");\n\n    const filterKey = [...form.entries()]\n      .filter(([key]) => ![\"page\", \"str\", \"type\", \"secret\"].includes(key))\n      .sort((a, b) => a[0].localeCompare(b[0]))\n      .map(([k, v]) => `${k}=${v}`).join(\"&\");\n    const key = `${normalizedQuery}|${filterKey}`;\n    let state = textSearchStates.get(key);\n    if (!state) {\n      state = {\n        rows: [], ids: new Set(), offset: 0, sourceTotal: null,\n        exhausted: false, partial: false, scans: 0, mode: \"init\",\n        exactTried: false, exactWhere: null\n      };\n      textSearchStates.set(key, state);\n      if (textSearchStates.size > 40) textSearchStates.delete(textSearchStates.keys().next().value);\n    }\n\n    const needed = (page + 1) * 10;\n    const diffCodes = String(form.get(\"diff\") || \"\").split(\",\").map(v => Number(v.trim())).filter(Number.isFinite);\n    const needsDemonResolution = diffCodes.includes(-2) || form.has(\"demonFilter\");\n\n    // Match only level titles, not descriptions or the enormous encoded level_string.\n    // Higher tiers represent closer title matches. Likes break ties inside each tier.\n    const titleMatchTier = title => {\n      const candidate = canonical(title);\n      if (!candidate || !tokens.every(token => candidate.includes(token))) return 0;\n      if (candidate === normalizedQuery) return 5;             // exact title\n      if (candidate.startsWith(normalizedQuery)) return 4;     // query at title start\n      if (candidate.includes(normalizedQuery)) return 3;       // exact phrase elsewhere\n      const words = candidate.split(\" \");\n      const positions = tokens.map(token => words.findIndex(word => word.includes(token)));\n      let inOrder = positions.every(position => position >= 0);\n      for (let i = 1; inOrder && i < positions.length; i++) {\n        if (positions[i] <= positions[i - 1]) inOrder = false;\n      }\n      return inOrder ? 2 : 1;                                  // all terms, but less exact\n    };\n\n    const sortRows = () => {\n      state.rows.sort((a, b) => {\n        const matchDifference = numeric(b.__wdMatchTier, 0) - numeric(a.__wdMatchTier, 0);\n        if (matchDifference) return matchDifference;\n        const likeDifference = numeric(b.likes, 0) - numeric(a.likes, 0);\n        if (likeDifference) return likeDifference;\n        return numeric(a.__wdBm25Rank, 0) - numeric(b.__wdBm25Rank, 0);\n      });\n    };\n\n    const addEntries = async (entries, baseRank = 0) => {\n      const matchingRows = [];\n      for (let index = 0; index < entries.length; index++) {\n        const entry = entries[index];\n        const row = entry && entry.row || {};\n        if (numeric(row.game_version, -1) !== 21) continue;\n        const matchTier = titleMatchTier(row.level_name || \"\");\n        if (!matchTier) continue;\n        matchingRows.push({ row, rowIndex: entry.row_idx, matchTier, bm25Rank: baseRank + index });\n      }\n\n      // Demon metadata is only awaited when the user explicitly filters for Demons.\n      if (needsDemonResolution) {\n        await enrichRowsFromGDDL(\n          matchingRows.map(item => item.row).filter(row => numeric(row.stars, 0) === 10 && hfDemonCode(row) === null),\n          6\n        );\n      }\n\n      for (const item of matchingRows) {\n        if (!matchesLegacyFilters(item.row, form)) continue;\n        const id = String(item.row.level_id == null ? \"\" : item.row.level_id);\n        if (!id || state.ids.has(id)) continue;\n        item.row.__wdMatchTier = item.matchTier;\n        item.row.__wdBm25Rank = item.bm25Rank;\n        const compact = rememberRow(item.row, item.rowIndex);\n        if (compact) {\n          state.ids.add(id);\n          state.rows.push(compact);\n        }\n      }\n      sortRows();\n      return matchingRows.length;\n    };\n\n    // Preserve the exact-title fast path: the filter index returns exact matches\n    // already sorted by likes, without invoking full-text search.\n    if (!state.exactTried && state.rows.length < needed) {\n      state.exactTried = true;\n      const titleCase = cleanText.replace(/(^|\\s)(\\p{L})/gu, (_m, prefix, letter) => prefix + letter.toLocaleUpperCase());\n      const variants = [...new Set([cleanText, titleCase])];\n      for (const variant of variants) {\n        const escapedTitle = variant.replace(/'/g, \"''\");\n        const where = `\"game_version\"=21 AND \"level_name\"='${escapedTitle}'`;\n        try {\n          const exactData = await hfJSON(\"/filter\", {\n            where,\n            orderby: '\"likes\" DESC',\n            offset: 0,\n            length: 10\n          }, 60_000);\n          const exactEntries = unwrapRows(exactData);\n          const exactMatches = exactEntries.filter(entry => {\n            const row = entry && entry.row || {};\n            return numeric(row.game_version, -1) === 21 && canonical(row.level_name || \"\") === normalizedQuery;\n          });\n          state.sourceTotal = numeric(exactData && exactData.num_rows_total, exactMatches.length);\n          if (exactMatches.length) {\n            state.mode = \"exact\";\n            state.exactWhere = where;\n            state.offset = exactEntries.length;\n            state.partial = exactData.partial === true;\n            await addEntries(exactMatches, 0);\n            state.exhausted = exactEntries.length < 10 || (state.sourceTotal > 0 && state.offset >= state.sourceTotal);\n            break;\n          }\n        } catch (error) {\n          console.debug(\"[Web Dashers] Exact HF title lookup did not match; using BM25 text search.\", error);\n        }\n      }\n      if (state.mode === \"init\") state.mode = \"text\";\n    }\n\n    // /search uses Hugging Face BM25 relevance ranking. Pull up to 100 candidates\n    // per request (API maximum), then retain title matches and rank them by\n    // title-match tier followed by likes. The UI still serves exactly 10 per page.\n    let batchesThisCall = 0;\n    const maxBatches = 2;\n    while (state.rows.length < needed && !state.exhausted && batchesThisCall < maxBatches) {\n      let data;\n      let entries;\n      const batchLength = state.mode === \"exact\" ? 10 : 100;\n      if (state.mode === \"exact\") {\n        data = await hfJSON(\"/filter\", {\n          where: state.exactWhere,\n          orderby: '\"likes\" DESC',\n          offset: state.offset,\n          length: 10\n        }, 60_000);\n      } else {\n        data = await hfJSON(\"/search\", {\n          query: cleanText,\n          offset: state.offset,\n          length: 100\n        }, 60_000);\n      }\n      entries = unwrapRows(data);\n      state.scans++;\n      batchesThisCall++;\n      const totalValue = Number(data && data.num_rows_total);\n      if (Number.isFinite(totalValue) && totalValue >= 0) state.sourceTotal = totalValue;\n      state.partial = state.partial || data.partial === true;\n\n      if (state.mode === \"exact\") {\n        const exactMatches = entries.filter(entry => {\n          const row = entry && entry.row || {};\n          return numeric(row.game_version, -1) === 21 && canonical(row.level_name || \"\") === normalizedQuery;\n        });\n        await addEntries(exactMatches, state.offset);\n      } else {\n        await addEntries(entries, state.offset);\n      }\n\n      state.offset += entries.length;\n      if (!entries.length || entries.length < batchLength ||\n          (state.sourceTotal !== null && state.sourceTotal > 0 && state.offset >= state.sourceTotal)) {\n        state.exhausted = true;\n      }\n    }\n\n    lastPartialFlag = state.partial;\n    const selected = state.rows.slice(page * 10, page * 10 + 10);\n    if (!selected.length) {\n      lastReportedTotal = state.exhausted ? state.rows.length : Math.max(10, state.rows.length + 10);\n      return responseText(\"-1\");\n    }\n    const estimatedTotal = state.exhausted ? state.rows.length : Math.max(state.rows.length + 10, needed + 10);\n    lastReportedTotal = estimatedTotal;\n    return responseText(legacyResponse(selected, estimatedTotal, page * 10));\n  }";
+    return source.slice(0, start) + replacement + source.slice(end);
+  }
+
+  async function loadAssetManifest() {
+    const response = await originalFetch('assets/asset-manifest.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Could not load assets/asset-manifest.json (HTTP ' + response.status + ').');
+    const manifest = await response.json();
+    if (!manifest || !Array.isArray(manifest.files)) throw new Error('The asset manifest is missing or invalid.');
+    const entries = new Set();
+    for (const file of manifest.files) {
+      if (typeof file !== 'string' || !file || file.startsWith('/') || file.split('/').includes('..')) continue;
+      entries.add('assets/' + file.replace(/^\/+/, ''));
+    }
+    return { entries };
+  }
+
+  const mimeFor = (path) => {
+    const ext = (path.split('.').pop() || '').toLowerCase();
+    return ({ png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', webp:'image/webp', gif:'image/gif',
+      mp3:'audio/mpeg', ogg:'audio/ogg', wav:'audio/wav', m4a:'audio/mp4', json:'application/json',
+      txt:'text/plain; charset=utf-8', fnt:'text/plain; charset=utf-8', plist:'application/xml', xml:'application/xml',
+      js:'text/javascript; charset=utf-8', css:'text/css; charset=utf-8', ico:'image/x-icon',
+      svg:'image/svg+xml', woff:'font/woff', woff2:'font/woff2', ttf:'font/ttf' })[ext] || 'application/octet-stream';
+  };
+
+  function normalizeAssetPath(input) {
+    let value = typeof input === 'string' ? input : (input instanceof URL ? input.href : (input && input.url ? input.url : String(input || '')));
+    if (/^(blob:|data:|https?:|mailto:|javascript:)/i.test(value)) return null;
+    try { if (/^file:/i.test(value)) value = new URL(value).pathname; } catch (_) {}
+    try { value = decodeURIComponent(value); } catch (_) {}
+    value = value.split('#')[0].split('?')[0].replace(/\\/g, '/');
+    const marker = value.lastIndexOf('/assets/');
+    if (marker >= 0) value = value.slice(marker + 1);
+    value = value.replace(/^\.\//, '').replace(/^\/+/, '');
+    return value.startsWith('assets/') ? value : null;
+  }
+
+  let archive;
+
+  // Assets are ordinary files in ./assets rather than being decoded from a ZIP.
+  // Relative paths deliberately keep GitHub Pages project-site subpaths working.
+  async function fileBlob(path) {
+    if (!archive || !archive.entries.has(path)) throw new Error('Missing Web Dashers asset: ' + path);
+    return path;
+  }
+
+  // Route local asset fetches, XHRs, image URLs and audio URLs through the embedded archive.
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const path = normalizeAssetPath(input);
+    if (path && archive.entries.has(path)) {
+      const url = await fileBlob(path);
+      return originalFetch(url, init);
+    }
+    return originalFetch(input, init);
+  };
+
+  const xhrOpen = XMLHttpRequest.prototype.open;
+  const xhrSend = XMLHttpRequest.prototype.send;
+  const xhrSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+  const xhrOverrideMime = XMLHttpRequest.prototype.overrideMimeType;
+  const xhrState = new WeakMap();
+  const xhrPropertyDescriptors = {};
+  for (const property of ['responseType', 'timeout', 'withCredentials']) {
+    let proto = XMLHttpRequest.prototype;
+    let descriptor;
+    while (proto && !descriptor) { descriptor = Object.getOwnPropertyDescriptor(proto, property); proto = Object.getPrototypeOf(proto); }
+    if (descriptor && descriptor.get && descriptor.set) xhrPropertyDescriptors[property] = descriptor;
+  }
+  XMLHttpRequest.prototype.open = function(method, url, async = true, user, password) {
+    const path = normalizeAssetPath(url);
+    if (path && archive.entries.has(path)) {
+      xhrState.set(this, { method, path, async: async !== false, user, password, headers: [], mime: null, properties: new Map() });
+      return;
+    }
+    xhrState.delete(this);
+    return xhrOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
+    const state = xhrState.get(this);
+    if (state) { state.headers.push([name, value]); return; }
+    return xhrSetHeader.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.overrideMimeType = function(mime) {
+    const state = xhrState.get(this);
+    if (state) { state.mime = mime; return; }
+    return xhrOverrideMime.apply(this, arguments);
+  };
+  for (const [property, descriptor] of Object.entries(xhrPropertyDescriptors)) {
+    Object.defineProperty(XMLHttpRequest.prototype, property, {
+      configurable: true, enumerable: descriptor.enumerable,
+      get() { const state = xhrState.get(this); return state && state.properties.has(property) ? state.properties.get(property) : descriptor.get.call(this); },
+      set(value) { const state = xhrState.get(this); if (state) { state.properties.set(property, value); return; } descriptor.set.call(this, value); }
+    });
+  }
+  XMLHttpRequest.prototype.send = function(body) {
+    const state = xhrState.get(this);
+    if (!state) return xhrSend.apply(this, arguments);
+    fileBlob(state.path).then((url) => {
+      xhrState.delete(this);
+      xhrOpen.call(this, state.method, url, state.async, state.user, state.password);
+      for (const [property, value] of state.properties) { const descriptor = xhrPropertyDescriptors[property]; if (descriptor) descriptor.set.call(this, value); }
+      for (const [name, value] of state.headers) xhrSetHeader.call(this, name, value);
+      if (state.mime) xhrOverrideMime.call(this, state.mime);
+      xhrSend.call(this, body);
+    }).catch((error) => {
+      console.error('[Web Dashers asset load]', error);
+      try { this.dispatchEvent(new ProgressEvent('error')); } catch (_) {}
+      try { this.dispatchEvent(new ProgressEvent('loadend')); } catch (_) {}
+    });
+  };
+
+  function patchSrc(proto) {
+    if (!proto) return;
+    const descriptor = Object.getOwnPropertyDescriptor(proto, 'src');
+    if (!descriptor || !descriptor.set || !descriptor.get) return;
+    Object.defineProperty(proto, 'src', {
+      configurable: true, enumerable: descriptor.enumerable,
+      get() { return descriptor.get.call(this); },
+      set(value) {
+        const path = normalizeAssetPath(value);
+        if (path && archive.entries.has(path)) fileBlob(path).then(url => descriptor.set.call(this, url)).catch(fail);
+        else descriptor.set.call(this, value);
+      }
+    });
+  }
+  patchSrc(HTMLImageElement.prototype);
+  if (window.HTMLMediaElement) patchSrc(HTMLMediaElement.prototype);
+  if (window.HTMLSourceElement) patchSrc(HTMLSourceElement.prototype);
+
+  async function loadScript(path) {
+    let url = await fileBlob(path);
+    let generatedUrl = null;
+    if (path === 'assets/scripts/core/audio.js' || path === 'assets/scripts/core/ui-scene.js' || path === 'assets/scripts/utils/config.js') {
+      const response = await originalFetch(url);
+      if (!response.ok) throw new Error('Could not read game script: ' + path);
+      let source = await response.text();
+      if (path === 'assets/scripts/core/audio.js') {
+        source += '\n' + WD_AUDIO_IMPORT_PATCH;
+      } else if (path === 'assets/scripts/core/ui-scene.js') {
+        source = patchUiSceneSource(source);
+      } else {
+        source = patchSearchRankingSource(source);
+      }
+      generatedUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript; charset=utf-8' }));
+      url = generatedUrl;
+    }
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = url;
+      script.onload = () => { script.remove(); if (generatedUrl) URL.revokeObjectURL(generatedUrl); resolve(); };
+      script.onerror = () => { script.remove(); if (generatedUrl) URL.revokeObjectURL(generatedUrl); reject(new Error('Could not load game script: ' + path)); };
+      document.head.appendChild(script);
+    });
+  }
+  async function startGame() {
+    try {
+      showStatus('Preparing Web Dashers…');
+      installSongImportUI();
+      archive = await loadAssetManifest();
+      if (!archive.entries.has('assets/scripts/core/main.js')) throw new Error('The assets folder is missing the game scripts.');
+      statusBox.textContent = 'Loading Web Dashers…';
+
+      const startupScripts = [
+        'assets/scripts/game/allObjects.js',
+        'assets/scripts/game/allLevels.js',
+        'assets/scripts/libs/phaser.min.js',
+        'assets/scripts/libs/pako.min.js',
+        'assets/scripts/utils/cache-manager.js',
+        'assets/scripts/api/GDapiWrapper.js'
+      ];
+      for (const path of startupScripts) await loadScript(path);
+
+      // Single-file online mode: Hugging Face handles archived 2.1 level search and downloads through a legacy-compatible adapter.
+      window._wdBackendOrigin = "https://webdashers-hf.invalid";
+      window._gdProxyUrl = "https://webdashers-hf.invalid/api";
+      window._gdProxyHosts = [window._gdProxyUrl];
+      window.useDirectInternet = false;
+      try { localStorage.setItem("gd_useDirectInternet", "false"); } catch (_e) {}
+
+      window.ResizeObserver && new ResizeObserver(() => window.dispatchEvent(new Event('resize'))).observe(document.documentElement);
+      document.oncontextmenu = (event) => event.preventDefault();
+
+      const deferredScripts = [
+        'assets/scripts/utils/config.js',
+        'assets/scripts/core/animations.js',
+        'assets/scripts/core/triggers.js',
+        'assets/scripts/core/level.js',
+        'assets/scripts/core/player.js',
+        'assets/scripts/core/audio.js',
+        'assets/scripts/core/loading-screen.js',
+        'assets/scripts/core/level-editor.js',
+        'assets/scripts/core/ui-scene.js',
+        'assets/scripts/core/game-scene.js',
+        'assets/scripts/core/main.js'
+      ];
+      for (const path of deferredScripts) {
+        await loadScript(path);
+        if (path === 'assets/scripts/utils/config.js') installSongNetworkBlocker();
+      }
+      statusBox.style.display = 'none';
+      window.__WEB_DASHERS_STANDALONE_READY__ = true;
+      console.info('[Web Dashers GitHub Pages] Ready. External assets:', archive.entries.size, 'Online archive: Hugging Face 2.1');
+    } catch (error) { fail(error); }
+  }
+
+  startGame();
+})();
+</script>
+
+
+</body>
+</html>
